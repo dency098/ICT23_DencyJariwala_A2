@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Posts</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+    header { background-color: #333; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: white; text-decoration: none; margin-left: 15px; }
+    .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+    .post { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .post h3 { margin-top: 0; color: #007bff; }
+    .post p { color: #555; line-height: 1.6; }
+    .post img { max-width: 100%; border-radius: 4px; margin-top: 10px; }
+    .meta { font-size: 14px; color: #888; margin-bottom: 15px; }
+    .tags { margin-top: 15px; }
+    .tag { display: inline-block; background: #eee; padding: 5px 10px; border-radius: 15px; font-size: 12px; margin-right: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Blog Platform</h2>
+    <div>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+      <a href="/dashboard">Dashboard</a>
+    </div>
+  </header>
+  
+  <div class="container">
+    <h1>Latest Posts</h1>
+    <% if (posts.length === 0) { %>
+      <p>No posts available.</p>
+    <% } %>
+    
+    <% posts.forEach(post => { %>
+      <div class="post">
+        <h3><%= post.title %></h3>
+        <div class="meta">
+          By <%= post.author.name %> | <%= new Date(post.createdAt).toLocaleDateString() %>
+        </div>
+        <% if (post.featuredImage) { %>
+          <img src="<%= post.featuredImage %>" alt="Featured Image">
+        <% } %>
+        <p><%= post.content %></p>
+        <div class="tags">
+          <% post.tags.forEach(tag => { %>
+            <span class="tag"><%= tag %></span>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>
